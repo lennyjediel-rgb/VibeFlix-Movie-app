@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeFlix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ─── Reset & Base ─────────────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0d14;
+            --bg-secondary: #13131f;
+            --bg-card: #1a1a2e;
+            --accent: #e94560;
+            --accent-glow: rgba(233, 69, 96, 0.55);
+            --accent-2: #7b2ff7;
+            --accent-2-glow: rgba(123, 47, 247, 0.45);
+            --text-primary: #f0f0f5;
+            --text-muted: #8888aa;
+            --star: #ffd700;
+            --radius-card: 14px;
+            --radius-input: 40px;
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ─── Animated Background ───────────────────────────────────── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(123, 47, 247, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 110%, rgba(233, 69, 96, 0.15) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ─── Header ────────────────────────────────────────────────── */
+        #site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 13, 20, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0 1.5rem;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* Logo */
+        #logo {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 0 14px var(--accent-glow);
+        }
+
+        .logo-text {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Nav links */
+        #main-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            transition: color var(--transition), background var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+        }
+
+        /* Avatar button */
+        #user-avatar-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: linear-gradient(135deg, var(--accent-2), var(--accent));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+            transition: box-shadow var(--transition);
+        }
+
+        #user-avatar-btn:hover {
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        /* ─── Hero / Search Section ──────────────────────────────────── */
+        #hero-section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 4rem 1.5rem 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.15);
+            border: 1px solid rgba(233, 69, 96, 0.35);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 2.2rem;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Search Bar */
+        #search-form {
+            display: flex;
+            align-items: center;
+            max-width: 580px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-input);
+            padding: 0.35rem 0.35rem 0.35rem 1.4rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        #search-form:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        #search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            padding: 0.55rem 0;
+        }
+
+        #search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        #search-btn {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.6rem 1.4rem;
+            cursor: pointer;
+            transition: opacity var(--transition), box-shadow var(--transition);
+        }
+
+        #search-btn:hover {
+            opacity: 0.88;
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+
+        /* Stats row */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ─── Genre Filter Tabs ──────────────────────────────────────── */
+        #genre-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .see-all-link {
+            font-size: 0.82rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity var(--transition);
+        }
+
+        .see-all-link:hover {
+            opacity: 0.75;
+        }
+
+        #genre-tabs {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .genre-tab {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.45rem 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .genre-tab:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .genre-tab.active {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        /* ─── Movie Grid ─────────────────────────────────────────────── */
+        #movies-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+        }
+
+        #movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1.4rem;
+        }
+
+        /* ─── Movie Card ─────────────────────────────────────────────── */
+        .movie-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 0 0 1.5px var(--accent),
+                0 0 28px var(--accent-glow),
+                0 20px 40px rgba(0, 0, 0, 0.55);
+            border-color: var(--accent);
+        }
+
+        /* Poster */
+        .card-poster {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .card-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .movie-card:hover .card-poster img {
+            transform: scale(1.08);
+        }
+
+        /* Gradient overlay on poster */
+        .card-poster::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.95) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Bookmark button */
+        .card-bookmark {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            z-index: 2;
+            background: rgba(13, 13, 20, 0.7);
+            border: none;
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color var(--transition), background var(--transition);
+            backdrop-filter: blur(6px);
+        }
+
+        .card-bookmark:hover,
+        .card-bookmark.saved {
+            color: var(--accent);
+            background: rgba(233, 69, 96, 0.2);
+        }
+
+        /* Badge (NEW / TOP) */
+        .card-badge {
+            position: absolute;
+            top: 0.6rem;
+            left: 0.6rem;
+            z-index: 2;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .badge-new {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .badge-top {
+            background: var(--star);
+            color: #111;
+        }
+
+        .badge-hot {
+            background: var(--accent-2);
+            color: #fff;
+        }
+
+        /* Rating chip on poster */
+        .card-rating-chip {
+            position: absolute;
+            bottom: 0.55rem;
+            left: 0.6rem;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: rgba(13, 13, 20, 0.75);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--star);
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 0.75rem 0.85rem 0.9rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .card-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+
+        .card-year {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .card-genre-tag {
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: rgba(233, 69, 96, 0.12);
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+        }
+
+        /* Stars row */
+        .card-stars {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+        }
+
+        .star-filled {
+            color: var(--star);
+            font-size: 0.72rem;
+        }
+
+        .star-empty {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        /* Play overlay on hover */
+        .card-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition);
+            pointer-events: none;
+        }
+
+        .movie-card:hover .card-play-overlay {
+            opacity: 1;
+        }
+
+        .play-btn-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(233, 69, 96, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 24px var(--accent-glow);
+            transform: scale(0.8);
+            transition: transform var(--transition);
+        }
+
+        .movie-card:hover .play-btn-circle {
+            transform: scale(1);
+        }
+
+        /* ─── Featured / Banner Card ─────────────────────────────────── */
+        #featured-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2.5rem;
+        }
+
+        #featured-banner {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            min-height: 260px;
+            display: flex;
+            align-items: flex-end;
+            background: linear-gradient(135deg, #1a0533 0%, #2a0a1a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .featured-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&q=80');
+            background-size: cover;
+            background-position: center top;
+            opacity: 0.35;
+        }
+
+        .featured-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(13, 13, 20, 0.97) 0%, rgba(13, 13, 20, 0.6) 55%, transparent 100%);
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem 2.5rem;
+            max-width: 520px;
+        }
+
+        .featured-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .featured-title {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+
+        .featured-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 1.4rem;
+            font-weight: 300;
+        }
+
+        .featured-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        #featured-watch-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.65rem 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: box-shadow var(--transition), opacity var(--transition);
+        }
+
+        #featured-watch-btn:hover {
+            box-shadow: 0 0 22px var(--accent-glow);
+            opacity: 0.9;
+        }
+
+        #featured-info-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.65rem 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ─── Reset & Base ─────────────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0d14;
+            --bg-secondary: #13131f;
+            --bg-card: #1a1a2e;
+            --accent: #e94560;
+            --accent-glow: rgba(233, 69, 96, 0.55);
+            --accent-2: #7b2ff7;
+            --accent-2-glow: rgba(123, 47, 247, 0.45);
+            --text-primary: #f0f0f5;
+            --text-muted: #8888aa;
+            --star: #ffd700;
+            --radius-card: 14px;
+            --radius-input: 40px;
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ─── Animated Background ───────────────────────────────────── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(123, 47, 247, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 110%, rgba(233, 69, 96, 0.15) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ─── Header ────────────────────────────────────────────────── */
+        #site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 13, 20, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0 1.5rem;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* Logo */
+        #logo {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 0 14px var(--accent-glow);
+        }
+
+        .logo-text {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Nav links */
+        #main-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            transition: color var(--transition), background var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+        }
+
+        /* Avatar button */
+        #user-avatar-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: linear-gradient(135deg, var(--accent-2), var(--accent));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+            transition: box-shadow var(--transition);
+        }
+
+        #user-avatar-btn:hover {
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        /* ─── Hero / Search Section ──────────────────────────────────── */
+        #hero-section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 4rem 1.5rem 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.15);
+            border: 1px solid rgba(233, 69, 96, 0.35);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 2.2rem;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Search Bar */
+        #search-form {
+            display: flex;
+            align-items: center;
+            max-width: 580px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-input);
+            padding: 0.35rem 0.35rem 0.35rem 1.4rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        #search-form:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        #search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            padding: 0.55rem 0;
+        }
+
+        #search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        #search-btn {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.6rem 1.4rem;
+            cursor: pointer;
+            transition: opacity var(--transition), box-shadow var(--transition);
+        }
+
+        #search-btn:hover {
+            opacity: 0.88;
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+
+        /* Stats row */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ─── Genre Filter Tabs ──────────────────────────────────────── */
+        #genre-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .see-all-link {
+            font-size: 0.82rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity var(--transition);
+        }
+
+        .see-all-link:hover {
+            opacity: 0.75;
+        }
+
+        #genre-tabs {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .genre-tab {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.45rem 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .genre-tab:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .genre-tab.active {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        /* ─── Movie Grid ─────────────────────────────────────────────── */
+        #movies-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+        }
+
+        #movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1.4rem;
+        }
+
+        /* ─── Movie Card ─────────────────────────────────────────────── */
+        .movie-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 0 0 1.5px var(--accent),
+                0 0 28px var(--accent-glow),
+                0 20px 40px rgba(0, 0, 0, 0.55);
+            border-color: var(--accent);
+        }
+
+        /* Poster */
+        .card-poster {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .card-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .movie-card:hover .card-poster img {
+            transform: scale(1.08);
+        }
+
+        /* Gradient overlay on poster */
+        .card-poster::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.95) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Bookmark button */
+        .card-bookmark {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            z-index: 2;
+            background: rgba(13, 13, 20, 0.7);
+            border: none;
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color var(--transition), background var(--transition);
+            backdrop-filter: blur(6px);
+        }
+
+        .card-bookmark:hover,
+        .card-bookmark.saved {
+            color: var(--accent);
+            background: rgba(233, 69, 96, 0.2);
+        }
+
+        /* Badge (NEW / TOP) */
+        .card-badge {
+            position: absolute;
+            top: 0.6rem;
+            left: 0.6rem;
+            z-index: 2;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .badge-new {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .badge-top {
+            background: var(--star);
+            color: #111;
+        }
+
+        .badge-hot {
+            background: var(--accent-2);
+            color: #fff;
+        }
+
+        /* Rating chip on poster */
+        .card-rating-chip {
+            position: absolute;
+            bottom: 0.55rem;
+            left: 0.6rem;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: rgba(13, 13, 20, 0.75);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--star);
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 0.75rem 0.85rem 0.9rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .card-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+
+        .card-year {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .card-genre-tag {
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: rgba(233, 69, 96, 0.12);
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+        }
+
+        /* Stars row */
+        .card-stars {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+        }
+
+        .star-filled {
+            color: var(--star);
+            font-size: 0.72rem;
+        }
+
+        .star-empty {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        /* Play overlay on hover */
+        .card-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition);
+            pointer-events: none;
+        }
+
+        .movie-card:hover .card-play-overlay {
+            opacity: 1;
+        }
+
+        .play-btn-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(233, 69, 96, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 24px var(--accent-glow);
+            transform: scale(0.8);
+            transition: transform var(--transition);
+        }
+
+        .movie-card:hover .play-btn-circle {
+            transform: scale(1);
+        }
+
+        /* ─── Featured / Banner Card ─────────────────────────────────── */
+        #featured-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2.5rem;
+        }
+
+        #featured-banner {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            min-height: 260px;
+            display: flex;
+            align-items: flex-end;
+            background: linear-gradient(135deg, #1a0533 0%, #2a0a1a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .featured-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&q=80');
+            background-size: cover;
+            background-position: center top;
+            opacity: 0.35;
+        }
+
+        .featured-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(13, 13, 20, 0.97) 0%, rgba(13, 13, 20, 0.6) 55%, transparent 100%);
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem 2.5rem;
+            max-width: 520px;
+        }
+
+        .featured-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .featured-title {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+
+        .featured-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 1.4rem;
+            font-weight: 300;
+        }
+
+        .featured-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        #featured-watch-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.65rem 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: box-shadow var(--transition), opacity var(--transition);
+        }
+
+        #featured-watch-btn:hover {
+            box-shadow: 0 0 22px var(--accent-glow);
+            opacity: 0.9;
+        }
+
+        #featured-info-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.65rem 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: background var(--transition), border-color var(--transition);
+        }
+
+        #featured-info-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Featured rating row */
+        .featured-rating-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .featured-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--star);
+        }
+
+        .featured-tag {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        /* ─── Trending Row ───────────────────────────────────────────── */
+        #trending-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2.5rem;
+        }
+
+        .trending-scroll {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.75rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        .trending-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .trending-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .trending-scroll::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .trending-card {
+            flex-shrink: 0;
+            width: 130px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .trending-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--accent-2-glow);
+            border-color: var(--accent-2);
+        }
+
+        .trending-card img {
+            width: 100%;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .trending-rank {
+            position: absolute;
+            bottom: 0.4rem;
+            left: 0.4rem;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.12);
+            line-height: 1;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+        }
+
+        /* ─── Footer ─────────────────────────────────────────────────── */
+        #site-footer {
+            position: relative;
+            z-index: 1;
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: color var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ─── Responsive ─────────────────────────────────────────────── */
+        @media (min-width: 480px) {
+            #movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            }
+        }
+
+        @media (min-width: 768px) {
+            #movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+                gap: 1.6rem;
+            }
+
+            #featured-banner {
+                min-height: 320px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            #movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            }
+
+            #featured-banner {
+                min-height: 380px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #main-nav {
+                display: none;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .featured-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* ─── Scroll-to-top button ───────────────────────────────────── */
+        #scroll-top-btn {
+            position: fixed;
+            bottom: 1.8rem;
+            right: 1.8rem;
+            z-index: 200;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        #scroll-top-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 28px var(--accent-glow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════════════════════════ -->
+    <header id="site-header">
+        <div class="header-inner">
+
+            <!-- Logo -->
+            <a href="#" id="logo">
+                <div class="logo-icon">🎬</div>
+                <span class="logo-text">VibeFlix</span>
+            </a>
+
+            <!-- Nav -->
+            <nav id="main-nav" aria-label="Primary navigation">
+                <a href="#" class="nav-link active" id="nav-home">Home</a>
+                <a href="#" class="nav-link" id="nav-movies">Movies</a>
+                <a href="#" class="nav-link" id="nav-series">Series</a>
+                <a href="#" class="nav-link" id="nav-watchlist">Watchlist</a>
+            </nav>
+
+            <!-- Avatar -->
+            <button id="user-avatar-btn" aria-label="User account">VF</button>
+
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       HERO + SEARCH
+  ════════════════════════════════════════════════════════════ -->
+    <section id="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-badge">🔥 Now Streaming</div>
+        <h1 class="hero-title" id="hero-heading">
+            Discover Your Next<br /><span>Favourite Movie</span>
+        </h1>
+        <p class="hero-subtitle">
+            Stream thousands of movies and series in stunning 4K quality — anytime, anywhere.
+        </p>
+
+        <!-- Search Form -->
+        <form id="search-form" role="search">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="search-input" name="q" placeholder="Search for movies..." autocomplete="off"
+                aria-label="Search for movies" />
+            <button type="submit" id="search-btn">Search</button>
+        </form>
+
+        <!-- Stats -->
+        <div class="hero-stats" role="list">
+            <div class="stat-item" role="listitem">
+                <div class="stat-value">10K+</div>
+                <div class="stat-label">Movies</div>
+            </div>
+            <div class="stat-item" role="listitem">
+                <div class="stat-value">4K</div>
+                <div class="stat-label">Quality</div>
+            </div>
+            <div class="stat-item" role="listitem">
+                <div class="stat-value">50M+</div>
+                <div class="stat-label">Viewers</div>
+            </div>
+            <div class="stat-item" role="listitem">
+                <div class="stat-value">120+</div>
+                <div class="stat-label">Countries</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       FEATURED BANNER
+  ════════════════════════════════════════════════════════════ -->
+    <section id="featured-section" aria-labelledby="featured-heading">
+        <div class="section-header">
+            <h2 class="section-title" id="featured-heading">✦ Featured</h2>
+        </div>
+        <div id="featured-banner" role="banner">
+            <div class="featured-bg" aria-hidden="true"></div>
+            <div class="featured-gradient" aria-hidden="true"></div>
+            <div class="featured-content">
+                <div class="featured-label">Editor's Pick</div>
+                <h3 class="featured-title">Interstellar</h3>
+                <div class="featured-rating-row">
+                    <div class="featured-rating">⭐ 8.7 / 10</div>
+                    <span class="featured-tag">Sci-Fi</span>
+                    <span class="featured-tag">2014</span>
+                    <span class="featured-tag">PG-13</span>
+                </div>
+                <p class="featured-desc">
+                    A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.
+                    An epic journey beyond the stars.
+                </p>
+                <div class="featured-actions">
+                    <button id="featured-watch-btn">▶ Watch Now</button>
+                    <button id="featured-info-btn">ℹ More Info</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       GENRE FILTER TABS
+  ════════════════════════════════════════════════════════════ -->
+    <section id="genre-section" aria-labelledby="genre-heading">
+        <div class="section-header">
+            <h2 class="section-title" id="genre-heading">Browse by Genre</h2>
+            <a href="#" class="see-all-link" id="see-all-genres">See all →</a>
+        </div>
+        <div id="genre-tabs" role="tablist" aria-label="Movie genres">
+            <button class="genre-tab active" id="tab-all" role="tab" aria-selected="true">All</button>
+            <button class="genre-tab" id="tab-action" role="tab" aria-selected="false">Action</button>
+            <button class="genre-tab" id="tab-comedy" role="tab" aria-selected="false">Comedy</button>
+            <button class="genre-tab" id="tab-drama" role="tab" aria-selected="false">Drama</button>
+            <button class="genre-tab" id="tab-scifi" role="tab" aria-selected="false">Sci-Fi</button>
+            <button class="genre-tab" id="tab-horror" role="tab" aria-selected="false">Horror</button>
+            <button class="genre-tab" id="tab-romance" role="tab" aria-selected="false">Romance</button>
+            <button class="genre-tab" id="tab-thriller" role="tab" aria-selected="false">Thriller</button>
+            <button class="genre-tab" id="tab-animation" role="tab" aria-selected="false">Animation</button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       TRENDING HORIZONTAL SCROLL
+  ════════════════════════════════════════════════════════════ -->
+    <section id="trending-section" aria-labelledby="trending-heading">
+        <div class="section-header">
+            <h2 class="section-title" id="trending-heading">🔥 Trending Now</h2>
+            <a href="#" class="see-all-link" id="see-all-trending">See all →</a>
+        </div>
+        <div class="trending-scroll" role="list">
+
+            <div class="trending-card" id="trending-1" role="listitem" tabindex="0" aria-label="Trending #1">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=80"
+                    alt="Trending movie 1 poster" />
+                <div class="trending-rank" aria-hidden="true">1</div>
+            </div>
+
+            <div class="trending-card" id="trending-2" role="listitem" tabindex="0" aria-label="Trending #2">
+                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=300&q=80"
+                    alt="Trending movie 2 poster" />
+                <div class="trending-rank" aria-hidden="true">2</div>
+            </div>
+
+            <div class="trending-card" id="trending-3" role="listitem" tabindex="0" aria-label="Trending #3">
+                <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&q=80"
+                    alt="Trending movie 3 poster" />
+                <div class="trending-rank" aria-hidden="true">3</div>
+            </div>
+
+            <div class="trending-card" id="trending-4" role="listitem" tabindex="0" aria-label="Trending #4">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&q=80"
+                    alt="Trending movie 4 poster" />
+                <div class="trending-rank" aria-hidden="true">4</div>
+            </div>
+
+            <div class="trending-card" id="trending-5" role="listitem" tabindex="0" aria-label="Trending #5">
+                <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=300&q=80"
+                    alt="Trending movie 5 poster" />
+                <div class="trending-rank" aria-hidden="true">5</div>
+            </div>
+
+            <div class="trending-card" id="trending-6" role="listitem" tabindex="0" aria-label="Trending #6">
+                <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=300&q=80"
+                    alt="Trending movie 6 poster" />
+                <div class="trending-rank" aria-hidden="true">6</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       MOVIES GRID
+  ════════════════════════════════════════════════════════════ -->
+    <section id="movies-section" aria-labelledby="movies-heading">
+        <div class="section-header">
+            <h2 class="section-title" id="movies-heading">🎬 Popular Movies</h2>
+            <a href="#" class="see-all-link" id="see-all-movies">See all →</a>
+        </div>
+
+        <div id="movies-grid" role="list">
+
+            <!-- Card 1 -->
+            <article class="movie-card" id="card-1" role="listitem" tabindex="0" aria-label="Dune: Part Two">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&q=80"
+                        alt="Dune Part Two poster" loading="lazy" />
+                    <span class="card-badge badge-new">New</span>
+                    <button class="card-bookmark" id="bookmark-1" aria-label="Bookmark Dune Part Two">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 8.5">⭐ 8.5</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Dune: Part Two</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2024</span>
+                        <span class="card-genre-tag">Sci-Fi</span>
+                    </div>
+                    <div class="card-stars" aria-label="4.5 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="movie-card" id="card-2" role="listitem" tabindex="0" aria-label="Oppenheimer">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?w=400&q=80"
+                        alt="Oppenheimer poster" loading="lazy" />
+                    <span class="card-badge badge-top">Top</span>
+                    <button class="card-bookmark" id="bookmark-2" aria-label="Bookmark Oppenheimer">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 8.9">⭐ 8.9</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Oppenheimer</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2023</span>
+                        <span class="card-genre-tag">Drama</span>
+                    </div>
+                    <div class="card-stars" aria-label="5 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="movie-card" id="card-3" role="listitem" tabindex="0" aria-label="The Batman">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=400&q=80"
+                        alt="The Batman poster" loading="lazy" />
+                    <button class="card-bookmark" id="bookmark-3" aria-label="Bookmark The Batman">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 7.8">⭐ 7.8</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">The Batman</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2022</span>
+                        <span class="card-genre-tag">Action</span>
+                    </div>
+                    <div class="card-stars" aria-label="4 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="movie-card" id="card-4" role="listitem" tabindex="0" aria-label="Poor Things">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400&q=80"
+                        alt="Poor Things poster" loading="lazy" />
+                    <span class="card-badge badge-hot">Hot</span>
+                    <button class="card-bookmark" id="bookmark-4" aria-label="Bookmark Poor Things">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 8.1">⭐ 8.1</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Poor Things</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2023</span>
+                        <span class="card-genre-tag">Comedy</span>
+                    </div>
+                    <div class="card-stars" aria-label="4 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="movie-card" id="card-5" role="listitem" tabindex="0" aria-label="Past Lives">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&q=80"
+                        alt="Past Lives poster" loading="lazy" />
+                    <button class="card-bookmark" id="bookmark-5" aria-label="Bookmark Past Lives">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 7.9">⭐ 7.9</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Past Lives</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2023</span>
+                        <span class="card-genre-tag">Romance</span>
+                    </div>
+                    <div class="card-stars" aria-label="4 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="movie-card" id="card-6" role="listitem" tabindex="0"
+                aria-label="Killers of the Flower Moon">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80"
+                        alt="Killers of the Flower Moon poster" loading="lazy" />
+                    <span class="card-badge badge-top">Top</span>
+                    <button class="card-bookmark" id="bookmark-6"
+                        aria-label="Bookmark Killers of the Flower Moon">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 7.7">⭐ 7.7</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Killers of the Flower Moon</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2023</span>
+                        <span class="card-genre-tag">Thriller</span>
+                    </div>
+                    <div class="card-stars" aria-label="4 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 7 -->
+            <article class="movie-card" id="card-7" role="listitem" tabindex="0" aria-label="Wonka">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+                        alt="Wonka poster" loading="lazy" />
+                    <span class="card-badge badge-new">New</span>
+                    <button class="card-bookmark" id="bookmark-7" aria-label="Bookmark Wonka">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 7.2">⭐ 7.2</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Wonka</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2023</span>
+                        <span class="card-genre-tag">Animation</span>
+                    </div>
+                    <div class="card-stars" aria-label="3.5 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-empty">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 8 -->
+            <article class="movie-card" id="card-8" role="listitem" tabindex="0" aria-label="Saltburn">
+                <div class="card-poster">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80"
+                        alt="Saltburn poster" loading="lazy" />
+                    <span class="card-badge badge-hot">Hot</span>
+                    <button class="card-bookmark" id="bookmark-8" aria-label="Bookmark Saltburn">🔖</button>
+                    <div class="card-rating-chip" aria-label="Rating 7.1">⭐ 7.1</div>
+                    <div class="card-play-overlay" aria-hidden="true">
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Saltburn</h3>
+                    <div class="card-meta">
+                        <span class="card-year">2023</span>
+                        <span class="card-genre-tag">Thriller</span>
+                    </div>
+                    <div class="card-stars" aria-label="3.5 out of 5 stars">
+                        <span class="star-filled">★</span><span class="star-filled">★</span>
+                        <span class="star-filled">★</span><span class="star-empty">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- /#movies-grid -->
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════════ -->
+    <footer id="site-footer">
+        <div class="footer-logo">VibeFlix</div>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#" class="footer-link" id="footer-about">About</a>
+            <a href="#" class="footer-link" id="footer-help">Help Center</a>
+            <a href="#" class="footer-link" id="footer-privacy">Privacy</a>
+            <a href="#" class="footer-link" id="footer-terms">Terms</a>
+            <a href="#" class="footer-link" id="footer-contact">Contact</a>
+        </nav>
+        <p class="footer-copy">© 2026 VibeFlix. All rights reserved. Designed with ❤️</p>
+    </footer>
+
+    <!-- Scroll-to-top -->
+    <button id="scroll-top-btn" aria-label="Scroll to top"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <!-- ─── TMDb integration + UI interactions ──────────────────────── -->
+    <script>
+        // 1) Create an account at https://www.themoviedb.org/ and generate an API key.
+        // 2) TMDb website URL is for signup/docs; data requests must use api.themoviedb.org endpoints.
+        const TMDB_API_KEY = 'ea80cbb42e5059b02f476e7bc031b337';
+        const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+        const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500';
+
+        const genreIdMap = {
+            action: 28,
+            comedy: 35,
+            drama: 18,
+            'sci-fi': 878,
+            horror: 27,
+            romance: 10749,
+            thriller: 53,
+            animation: 16
+        };
+
+        const genreTabs = document.querySelectorAll('.genre-tab');
+        const searchForm = document.getElementById('search-form');
+        const searchInput = document.getElementById('search-input');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const anchorPlaceholders = document.querySelectorAll('a[href="#"]');
+        const moviesGrid = document.getElementById('movies-grid');
+        const loadingOverlay = document.getElementById('loading-overlay');
+
+        let selectedGenre = 'all';
+
+        function createStars(voteAverage) {
+            const starsOutOf5 = Math.round((voteAverage / 10) * 5);
+            let stars = '';
+            for (let i = 1; i <= 5; i += 1) {
+                stars += `<span class="${i <= starsOutOf5 ? 'star-filled' : 'star-empty'}">★</span>`;
+            }
+            return stars;
+        }
+
+        function renderMovies(movies) {
+            if (!movies.length) {
+                moviesGrid.innerHTML = '<p style="color: var(--text-muted);">No movies found.</p>';
+                return;
+            }
+
+            moviesGrid.innerHTML = movies.map(movie => {
+                const movieTitle = movie.title || 'Untitled';
+                const releaseYear = movie.release_date ? movie.release_date.slice(0, 4) : 'N/A';
+                const rating = typeof movie.vote_average === 'number' ? movie.vote_average.toFixed(1) : 'N/A';
+                const posterUrl = movie.poster_path
+                    ? `${TMDB_IMAGE_BASE_URL}${movie.poster_path}`
+                    : 'https://via.placeholder.com/500x750?text=No+Poster';
+
+                return `
+                    <article class="movie-card" role="listitem" tabindex="0" aria-label="${movieTitle}">
+                        <div class="card-poster">
+                            <img src="${posterUrl}" alt="${movieTitle} poster" loading="lazy" />
+                            <button class="card-bookmark" aria-label="Bookmark ${movieTitle}">🔖</button>
+                            <div class="card-rating-chip" aria-label="Rating ${rating}">⭐ ${rating}</div>
+                            <div class="card-play-overlay" aria-hidden="true">
+                                <div class="play-btn-circle">▶</div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${movieTitle}</h3>
+                            <div class="card-meta">
+                                <span class="card-year">${releaseYear}</span>
+                                <span class="card-genre-tag">${selectedGenre === 'all' ? 'Movie' : selectedGenre}</span>
+                            </div>
+                            <div class="card-stars" aria-label="Rating stars">
+                                ${createStars(movie.vote_average || 0)}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Stagger in cards when the CSS fade-in variant is present.
+            const renderedCards = moviesGrid.querySelectorAll('.movie-card');
+            renderedCards.forEach((card, index) => {
+                window.setTimeout(() => {
+                    card.classList.add('visible');
+                }, 80 + (index * 60));
+            });
+        }
+
+        async function fetchMovies() {
+            if (!TMDB_API_KEY || TMDB_API_KEY === 'YOUR_TMDB_API_KEY') {
+                moviesGrid.innerHTML = '<p style="color: var(--accent);">Add your TMDb API key in <code>TMDB_API_KEY</code> to load movies.</p>';
+                return;
+            }
+
+            const query = searchInput.value.trim();
+            const selectedGenreId = genreIdMap[selectedGenre];
+
+            let endpoint = '';
+            if (query) {
+                endpoint = `${TMDB_BASE_URL}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}&language=en-US&page=1`;
+            } else if (selectedGenreId) {
+                endpoint = `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=${selectedGenreId}&sort_by=popularity.desc&language=en-US&page=1`;
+            } else {
+                endpoint = `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=1`;
+            }
+
+            try {
+                if (loadingOverlay) {
+                    loadingOverlay.style.display = 'flex';
+                    loadingOverlay.setAttribute('aria-hidden', 'false');
+                } else {
+                    moviesGrid.innerHTML = '<p style="color: var(--text-muted);">Loading movies...</p>';
+                }
+                const response = await fetch(endpoint);
+                if (!response.ok) {
+                    throw new Error(`TMDb request failed: ${response.status}`);
+                }
+
+                const data = await response.json();
+                let movies = Array.isArray(data.results) ? data.results : [];
+
+                // search/movie cannot filter by genre server-side, so we filter client-side
+                if (query && selectedGenreId) {
+                    movies = movies.filter(movie => Array.isArray(movie.genre_ids) && movie.genre_ids.includes(selectedGenreId));
+                }
+
+                renderMovies(movies);
+            } catch (error) {
+                moviesGrid.innerHTML = `<p style="color: var(--accent);">Failed to load movies. ${error.message}</p>`;
+            } finally {
+                if (loadingOverlay) {
+                    loadingOverlay.style.display = 'none';
+                    loadingOverlay.setAttribute('aria-hidden', 'true');
+                }
+            }
+        }
+
+        // Placeholder links should not jump the page
+        anchorPlaceholders.forEach(link => {
+            link.addEventListener('click', e => e.preventDefault());
+        });
+
+        // Genre tab switching
+        genreTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                genreTabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+
+                selectedGenre = tab.textContent.trim().toLowerCase();
+                fetchMovies();
+            });
+        });
+
+        // Search submit
+        searchForm.addEventListener('submit', e => {
+            e.preventDefault();
+            fetchMovies();
+        });
+
+        // Bookmark toggle with event delegation for dynamic cards
+        moviesGrid.addEventListener('click', e => {
+            const bookmarkBtn = e.target.closest('.card-bookmark');
+            if (!bookmarkBtn) return;
+            e.stopPropagation();
+            bookmarkBtn.classList.toggle('saved');
+            bookmarkBtn.textContent = bookmarkBtn.classList.contains('saved') ? '✅' : '🔖';
+        });
+
+        // Nav link active state
+        navLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Initial load
+        fetchMovies();
+    </script>
+
+</body>
+
+</html>
